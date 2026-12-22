@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة أبو شمس</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial}
+body{background:#FFF8EC;color:#2B1A0E;padding-bottom:90px}
+header{background:#2B1A0E;color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900}
+.badge{background:#C9A227;color:#2B1A0E;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:800}
+.sub{color:#E8D9B0;font-size:13px;margin-top:4px}
+.search{margin-top:12px;background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center}
+.search input{border:none;outline:none;width:100%;font-size:15px}
+.hero{margin:16px;background:linear-gradient(135deg,#2B1A0E,#5A3A1A);color:#fff;border-radius:18px;padding:18px}
+.hero h2{font-size:20px}
+.hero p{font-size:14px;color:#F5E6C8;margin:8px 0 14px;line-height:1.6}
+.btn{display:inline-block;border:none;cursor:pointer;padding:11px 16px;border-radius:12px;font-weight:800;font-size:15px}
+.btn-gold{background:#C9A227;color:#2B1A0E}
+.btn-dark{background:#2B1A0E;color:#fff}
+.btn-white{background:#fff;color:#2B1A0E;border:1px solid #E8D9B0}
+.btn-block{width:100%;margin-top:8px}
+.section{padding:0 16px}
+.section h3{font-size:17px;margin:16px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07);border:1px solid #F0E2C8}
+.cover{height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;color:#fff}
+.cover b{font-size:20px;line-height:1.3}
+.cover span{font-size:12px;opacity:.9;margin-top:6px}
+.c1{background:linear-gradient(180deg,#8A5A12,#2B1A0E)}
+.c2{background:linear-gradient(180deg,#E67E22,#7A2E0A)}
+.c3{background:linear-gradient(180deg,#2E5A88,#0F2236)}
+.card-body{padding:12px}
+.card-body h4{font-size:16px}
+.cat{font-size:11px;background:#FFF2CC;color:#7A5A00;padding:3px 8px;border-radius:20px;display:inline-block;margin:6px 0}
+.card-body p{font-size:13px;color:#6B5A44;line-height:1.5;min-height:58px}
+.card-btns{display:flex;gap:6px;margin-top:8px}
+.card-btns button{flex:1;padding:9px;border-radius:10px;border:none;font-weight:800;cursor:pointer;font-size:13px}
+.read{background:#2B1A0E;color:#fff}
+.dl{background:#C9A227;color:#2B1A0E}
+.fav{background:#FFF0F0;color:#B00020}
+.proof{background:#fff;border:1px solid #E8C97A;border-radius:16px;padding:16px;margin-top:16px}
+.proof li{font-size:13.5px;line-height:1.7;margin-right:18px;color:#4A3A26}
+.view{display:none;padding:16px}
+.view.active{display:block}
+.book-detail-cover{height:260px;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;padding:20px}
+.book-detail-cover b{font-size:28px}
+.meta{background:#fff;border-radius:14px;padding:12px;margin:12px 0;font-size:13.5px;line-height:1.8}
+.reader{background:#FFFEF8;border-radius:16px;padding:18px;min-height:420px;position:relative;overflow:hidden;border:1px solid #E8D9B0}
+.watermark{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:28px;font-weight:900;color:rgba(201,162,39,.12);white-space:nowrap;pointer-events:none}
+.seal{width:110px;height:110px;border:3px double #C9A227;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:14px auto;color:#2B1A0E;font-weight:900;font-size:12px;line-height:1.4;background:#FFF8EC}
+.reader p{font-size:15.5px;line-height:1.9;margin-bottom:12px;position:relative}
+.reader h4{margin:10px 0}
+.nav-reader{display:flex;gap:8px;margin-top:14px}
+.nav-reader button{flex:1}
+input,textarea,select{width:100%;padding:11px;border-radius:12px;border:1px solid #E8D9B0;margin-top:6px;font-size:14px;background:#fff}
+label{font-size:13px;font-weight:700;margin-top:12px;display:block}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;z-index:20}
+.bottom button{flex:1;padding:12px 4px;border:none;background:none;font-size:13px;font-weight:800;cursor:pointer;color:#8A7A60}
+.bottom button.active{color:#2B1A0E;border-top:3px solid #C9A227}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#2B1A0E;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;display:none;z-index:99}
+.footer{text-align:center;font-size:12px;color:#8A7A60;margin:18px 0}
+.small{font-size:12px;color:#8A7A60;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="logo">📚 مكتبة أبو شمس</div><div class="badge">حقوق محفوظة © 2026</div></div>
+<div class="sub">اقرأ وحمّل كتبي الأصلية مجاناً</div>
+<div class="search">🔍 <input id="search" placeholder="دوّر على كتاب..." oninput="renderBooks()"></div>
+</header>
+
+<div id="view-home">
+<div class="hero">
+<h2>أهلاً بيك في مكتبتي</h2>
+<p>هنا هتلاقي كل كتبي. افتح أي كتاب، اقراه على طول، وحمّله عندك. كل كتاب عليه اسمي وختمي، عشان حقي الفكري يفضل محفوظ.</p>
+<button class="btn btn-gold" onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">تصفح الكتب ↓</button>
+<button class="btn btn-white" onclick="showInstall()">إزاي أثبت التطبيق؟</button>
+<div id="installBox" style="display:none;background:#fff;color:#2B1A0E;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.7">على أندرويد: دوس على الـ 3 نقط في المتصفح واختار <b>إضافة للشاشة الرئيسية</b>.<br>على آيفون: دوس على زر المشاركة واختار <b>Add to Home Screen</b>.<br>هيبقى عندك أيقونة زي أي تطبيق.</div>
+</div>
+
+<div class="section">
+<h3 id="books">📖 كل الكتب</h3>
+<div class="grid" id="booksGrid"></div>
+<div class="proof">
+<h3 style="margin:0 0 8px">🛡️ إثبات ملكيتي الفكرية</h3>
+<ul>
+<li>ختم التأليف على غلاف كل كتاب</li>
+<li>صفحة حقوق في أول كل كتاب باسم المؤلف وتاريخ النشر</li>
+<li>علامة مائية باسم المكتبة في كل صفحة</li>
+<li>تاريخ النشر المسجل يثبت إنك أول واحد نشر الكتاب</li>
+</ul>
+<button class="btn btn-dark btn-block" onclick="openRights()">عرض صفحة الحقوق كاملة</button>
+</div>
+</div>
+</div>
+
+<div id="view-fav" class="view">
+<h2>❤️ كتبي المحفوظة</h2>
+<p class="small">الكتب اللي دوست على القلب هتلاقيها هنا.</p>
+<div class="grid" id="favGrid" style="margin-top:12px"></div>
+</div>
+
+<div id="view-about" class="view">
+<h2>عن المؤلف</h2>
+<div style="background:#fff;border-radius:16px;padding:18px;margin-top:12px">
+<h3 style="font-size:20px">أبو شمس</h3>
+<p style="line-height:1.8;margin-top:8px">كاتب ومؤلف مصري.<br><b>البيت الصغير أول لبنة في بناء المجتمع، والمجتمع يبني الوطن.</b><br><br>كل الكتب في المكتبة دي من تأليفي، وجميع الحقوق الفكرية محفوظة ليا.</p>
+</div>
+<h3 style="margin-top:16px">➕ أضف كتاب جديد</h3>
+<div style="background:#fff;border-radius:16px;padding:16px">
+<label>اسم الكتاب</label><input id="newTitle" placeholder="مثال: كتاب جديد">
+<label>التصنيف</label><select id="newCat"><option>تاريخ</option><option>تربية</option><option>حكايات</option><option>أخرى</option></select>
+<label>وصف قصير</label><textarea id="newDesc" rows="3" placeholder="اكتب وصف صغير للكتاب..."></textarea>
+<button class="btn btn-dark btn-block" onclick="addBook()">إضافة للمكتبة</button>
+</div>
+</div>
+
+<div id="view-book" class="view">
+<button class="btn btn-white" onclick="goHome()">← رجوع للمكتبة</button>
+<div id="bookDetail"></div>
+</div>
+
+<div id="view-reader" class="view">
+<button class="btn btn-white" onclick="goBook()">← رجوع للكتاب</button>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0"><b id="readerTitle"></b><span id="readerProgress" style="font-size:12px"></span></div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+<button class="btn btn-white" style="flex:1" onclick="changeFont(-1)">- A</button>
+<button class="btn btn-white" style="flex:1" onclick="changeFont(1)">+ A</button>
+</div>
+<div class="reader" id="readerBox"></div>
+<div class="nav-reader">
+<button class="btn btn-white" onclick="prevPage()">← اللي قبله</button>
+<button class="btn btn-dark" onclick="nextPage()">اللي بعده →</button>
+</div>
+<button class="btn btn-gold btn-block" onclick="downloadCurrent()">⬇ تحميل الكتاب ده</button>
+</div>
+
+<div id="view-rights" class="view">
+<button class="btn btn-white" onclick="goHome()">← رجوع</button>
+<div style="background:#fff;border-radius:16px;padding:20px;margin-top:12px;text-align:center">
+<div class="seal">ختم التأليف<br>أبو شمس<br>2026</div>
+<h3>صفحة حقوق الملكية الفكرية</h3>
+<p style="line-height:1.9;margin-top:10px">هذا الكتاب من تأليف <b>أبو شمس</b>.<br>جميع الحقوق الفكرية والأدبية محفوظة للمؤلف.<br>لا يجوز نسخ أو نقل أو نشر أي جزء من الكتاب بدون إذن كتابي من المؤلف.<br><br>تاريخ النشر: 2026<br>الناشر: مكتبة أبو شمس</p>
+</div>
+</div>
+
+<div class="footer">© 2026 مكتبة أبو شمس - جميع الحقوق الفكرية محفوظة</div>
+
+<div class="bottom">
+<button id="tab-home" class="active" onclick="switchTab('home')">📚 المكتبة</button>
+<button id="tab-fav" onclick="switchTab('fav')">❤️ محفوظة</button>
+<button id="tab-about" onclick="switchTab('about')">👤 عن المؤلف</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let books = JSON.parse(localStorage.getItem('aboshams_books')||'null') || [
+{id:1,title:'بيت مصر الكبير',cat:'تاريخ',color:'c1',desc:'رحلة في تاريخ مصر من البداية لحد النهاردة، مشاهد متكاملة بالصور والتواريخ.',intro:'المجد والخلود لشهداء الوطن. مصر دي مش مجرد أرض، دي بيت كبير عاش فيه أجيال وحضارات، وكل حجر فيها بيحكي حكاية.',pages:['صفحة الحقوق: هذا الكتاب من تأليف أبو شمس، جميع الحقوق محفوظة، ختم التأليف 2026.','المشهد الأول: قبل التاريخ. أرض مصر كانت لسه بتتكون، النيل بيحفر طريقه، والإنسان الأول بيحاول يفهم الدنيا حواليه.','المشهد الثاني: الفراعنة بنوا حضارة علمت العالم كله، من الأهرامات للمعابد، ومن الطب للفلك.','المشهد الثالث: مصر فضلت بيت كبير لكل اللي دخلوها، وفضلت واقفة رغم كل اللي مر عليها.']},
+{id:2,title:'بيت يدفي',cat:'حكايات',color:'c2',desc:'قصة دفء وعائلة، عن البيت اللي بيدفي مش بالحيطان، بالحب واللمة.',intro:'البيت مش طوب وأسمنت. البيت هو الدفء اللي بتحس بيه أول ما تدخل من الباب، وتلاقي اللي مستنيك.',pages:['صفحة الحقوق: هذا الكتاب من تأليف أبو شمس، جميع الحقوق محفوظة، ختم التأليف 2026.','البيت اللي بيدفي مش لازم يكون كبير، كفاية يكون فيه قلوب حنينة ولمة على طبليه واحدة.','في كل بيت مصري حكاية، ضحكة عيال، وريحة أكل، وصوت أب راجع من شغله تعبان بس فرحان إنه راجع لبيته.','الدفء مش في البطاطين، الدفء في إنك تحس إنك متطمن وسط أهلك.']},
+{id:3,title:'الأب القدوة',cat:'تربية',color:'c3',desc:'البيت الصغير أول لبنة في بناء المجتمع، والمجتمع يبني الوطن.',intro:'الأب مش اللي بيصرف بس، الأب هو القدوة. ابنك هيعمل اللي بيشوفك بتعمله، مش اللي بتقولهوله.',pages:['صفحة الحقوق: هذا الكتاب من تأليف أبو شمس، جميع الحقوق محفوظة، ختم التأليف 2026.','الأب الأمين: اللي عياله يأمنوا له، يحكوله من غير خوف، ويعرفوا إنه سندهم.','الأب اللي بيحترم أم العيال: عيالك بيتعلموا الاحترام من طريقتك مع أمهم، مش من كلامك.','ابني البيت الصغير صح، هتلاقي عيالك بيبنوا البيت الكبير اللي هو مصر.']}
+];
+let favs = JSON.parse(localStorage.getItem('aboshams_favs')||'[]');
+let currentBook=null, currentPage=0, fontSize=15.5;
+function save(){localStorage.setItem('aboshams_books',JSON.stringify(books));localStorage.setItem('aboshams_favs',JSON.stringify(favs));}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+function card(b){
+let isFav=favs.includes(b.id)?'❤️ محفوظ':'🤍 حفظ';
+return `<div class="card"><div class="cover ${b.color}"><b>${b.title}</b><span>تأليف أبو شمس • 2026</span></div><div class="card-body"><h4>${b.title}</h4><span class="cat">${b.cat}</span><p>${b.desc}</p><div class="card-btns"><button class="read" onclick="openBook(${b.id})">اقرأ الآن</button><button class="dl" onclick="downloadBook(${b.id})">تحميل</button></div><button onclick="toggleFav(${b.id})" style="width:100%;margin-top:6px;padding:8px;border-radius:10px;border:1px solid #eee;background:#fff;cursor:pointer">${isFav}</button></div></div>`;
+}
+function renderBooks(){
+let q=(document.getElementById('search').value||'').trim();
+let list=books.filter(b=>b.title.includes(q)||b.desc.includes(q));
+document.getElementById('booksGrid').innerHTML=list.map(card).join('')||'<p>مفيش كتاب بالاسم ده.</p>';
+let favList=books.filter(b=>favs.includes(b.id));
+document.getElementById('favGrid').innerHTML=favList.map(card).join('')||'<p>لسه محفظتش كتب. دوس على القلب في أي كتاب.</p>';
+}
+function switchTab(t){
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+document.getElementById('view-home').style.display=t==='home'?'block':'none';
+if(t==='fav'){document.getElementById('view-fav').classList.add('active')}
+if(t==='about'){document.getElementById('view-about').classList.add('active')}
+document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+document.getElementById('tab-'+t).classList.add('active');
+window.scrollTo(0,0);
+}
+function goHome(){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-home').style.display='block';switchTab('home');}
+function openBook(id){
+currentBook=books.find(b=>b.id===id);currentPage=0;
+document.getElementById('view-home').style.display='none';
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+document.getElementById('view-book').classList.add('active');
+document.getElementById('bookDetail').innerHTML=`<div class="book-detail-cover ${currentBook.color}"><b>${currentBook.title}</b><span style="margin-top:8px">تأليف أبو شمس • 2026</span><span>جميع الحقوق محفوظة</span></div><div class="meta"><b>الوصف:</b> ${currentBook.desc}<br><b>التصنيف:</b> ${currentBook.cat}<br><b>المؤلف:</b> أبو شمس<br><b>النشر:</b> 2026<br><b>الحقوق:</b> محفوظة للمؤلف + ختم التأليف</div><p style="line-height:1.8;background:#fff;padding:14px;border-radius:14px">${currentBook.intro}</p><button class="btn btn-dark btn-block" onclick="openReader()">📖 اقرأ الآن</button><button class="btn btn-gold btn-block" onclick="downloadBook(${currentBook.id})">⬇ تحميل الكتاب</button><button class="btn btn-white btn-block" onclick="toggleFav(${currentBook.id});openBook(${currentBook.id})">❤️ حفظ في كتبي</button>`;
+window.scrollTo(0,0);
+}
+function goBook(){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-book').classList.add('active');}
+function openReader(){
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+document.getElementById('view-reader').classList.add('active');
+renderReader();
+}
+function renderReader(){
+document.getElementById('readerTitle').textContent=currentBook.title;
+document.getElementById('readerProgress').textContent=`صفحة ${currentPage+1} من ${currentBook.pages.length}`;
+let content='';
+if(currentPage===0){content=`<div class="watermark">مكتبة أبو شمس ©</div><div style="text-align:center"><div class="seal">ختم التأليف<br>أبو شمس<br>2026</div><h4>صفحة حقوق الملكية</h4><p style="text-align:center">هذا الكتاب من تأليف أبو شمس<br>جميع الحقوق الفكرية محفوظة للمؤلف<br>لا يجوز النسخ بدون إذن</p></div><p>${currentBook.pages[0]}</p>`;}
+else{content=`<div class="watermark">مكتبة أبو شمس ©</div><p style="font-size:${fontSize}px">${currentBook.pages[currentPage]}</p>`;}
+document.getElementById('readerBox').innerHTML=content;
+}
+function nextPage(){if(currentPage<currentBook.pages.length-1){currentPage++;renderReader();}else{toast('دي آخر صفحة في النسخة التجريبية')}}
+function prevPage(){if(currentPage>0){currentPage--;renderReader();}}
+function changeFont(d){fontSize=Math.max(13,Math.min(22,fontSize+d));renderReader();}
+function downloadBook(id){
+let b=books.find(x=>x.id===id);
+let txt=`${b.title}\nتأليف: أبو شمس\nجميع الحقوق الفكرية محفوظة © 2026\nختم التأليف: أبو شمس\n\n${b.intro}\n\n${b.pages.join('\n\n')}\n\n---\nمكتبة أبو شمس - جميع الحقوق محفوظة`;
+let blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.title+'-ابو-شمس.txt';a.click();
+toast('تم تحميل الكتاب - الحقوق محفوظة لأبو شمس');
+}
+function downloadCurrent(){if(currentBook) downloadBook(currentBook.id)}
+function toggleFav(id){if(favs.includes(id)){favs=favs.filter(x=>x!==id);toast('اتشال من المحفوظة')}else{favs.push(id);toast('اتحفظ في كتبي ❤️')}save();renderBooks();}
+function addBook(){
+let t=document.getElementById('newTitle').value.trim();
+let d=document.getElementById('newDesc').value.trim()||'كتاب جديد من تأليف أبو شمس.';
+let c=document.getElementById('newCat').value;
+if(!t){toast('اكتب اسم الكتاب الأول');return;}
+books.push({id:Date.now(),title:t,cat:c,color:'c1',desc:d,intro:d,pages:[`صفحة الحقوق: هذا الكتاب من تأليف أبو شمس، جميع الحقوق محفوظة، ختم التأليف 2026.`,d,'نسخة أولى - المحتوى الكامل هيتضاف هنا.']});
+save();renderBooks();
+document.getElementById('newTitle').value='';document.getElementById('newDesc').value='';
+toast('اتضاف للمكتبة ✅');switchTab('home');
+}
+function openRights(){document.getElementById('view-home').style.display='none';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-rights').classList.add('active');}
+function showInstall(){let b=document.getElementById('installBox');b.style.display=b.style.display==='none'?'block':'none';}
+renderBooks();
+</script>
+</body>
+</html>
